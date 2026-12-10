@@ -59,6 +59,7 @@ For *running* the services, see the root [`RUN_SERVICES.md`](../RUN_SERVICES.md)
 - [`../RUN_SERVICES.md`](../RUN_SERVICES.md) — service start-up order, replay controls, troubleshooting
 - [`../CLAUDE.md`](../CLAUDE.md) — agent guidance for working in this repo
 - [`showcase/`](showcase/) — the README's screenshots of the dashboard and Grafana
+- [`showcase/SUBSTACK_DRAFT.md`](showcase/SUBSTACK_DRAFT.md) — draft DataTribe Substack post about the project, with its figures
 
 ## Archive — *"How did we get here?"*
 
