@@ -5,7 +5,7 @@
 *How we simulated the Artemis II telemetry NASA doesn't publish, and checked it against what
 NASA and JPL do*
 
-[Author names] · DataTribe · December 2026
+Chanukya Pekala, Eveliina Vesala, Rafaela Schroeder · DataTribe · December 2026
 
 > **Draft for Substack.** Text in `[brackets]` is still to write. Upload the images separately
 > in Substack's editor; they are all in this folder.
@@ -55,9 +55,14 @@ Both land in TimescaleDB (PostgreSQL built for time series), hosted as UpCloud M
 PostgreSQL. A FastAPI backend serves it, and the Streamlit dashboard only ever talks to the
 backend, never to the database.
 
-![Architecture: real data in batches and synthetic data one tick per second meet in TimescaleDB](architecture.png)
+The whole demo uses two UpCloud services: one Cloud Server, which runs every container with
+Docker Compose behind UpCloud's firewall, and a Managed PostgreSQL database with TimescaleDB,
+reached over UpCloud's private network.
 
-*Real data comes in batches, synthetic data one tick per second. Both meet in TimescaleDB.*
+![Deployment on UpCloud: one Cloud Server running Docker Compose and a Managed PostgreSQL database](upcloud-architecture.png)
+
+*Real data is fetched daily, synthetic data arrives one tick per second, and both meet in the
+managed database. The dashed line: the trajectory file ships with the simulator.*
 
 ## Two rhythms
 
@@ -211,5 +216,4 @@ We set out to build something that looked like a big-data platform and ended up 
 better: a small, honest system that does one thing well. It flies a spacecraft we can't see along
 a path we can, and it tells you which is which.
 
-[Add links? live demo, GitHub repository, and any previous DataTribe posts]
 
