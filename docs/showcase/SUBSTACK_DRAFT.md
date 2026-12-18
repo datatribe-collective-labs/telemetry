@@ -181,22 +181,6 @@ from the same question: does the data actually need it?
 The smaller platform cost about a quarter of the plan. It also left time for the parts people
 actually see: the physics and the dashboard.
 
-
-## Lessons from deploying it
-
-Most of our surprises came from the cloud, not the code. Some are specific to UpCloud, and most
-apply anywhere:
-
-- **Check database extensions first.** UpCloud's managed PostgreSQL offers TimescaleDB. AWS RDS
-  and Google Cloud SQL don't, so the choice of provider can be decided by one extension.
-- **UDP needs reply rules.** Our firewall silently dropped DNS and NTP replies, and builds failed
-  in confusing ways. AWS security groups track UDP replies for you; not every firewall does.
-- **Docker skips ufw.** Published Docker ports bypass the host firewall. We publish only the web
-  server and use the cloud firewall as a second layer. This is true on any VM running Docker.
-- **Plan to host your own monitoring.** There's no managed Grafana on UpCloud, so we run Grafana
-  ourselves plus a free external heartbeat.
-- **Send mail on port 587.** Port 25 is blocked, as it is on AWS and Google Cloud.
-
 We also kept the documentation honest as we went: an entry README, a run guide, architecture docs,
 deploy and monitoring guides, and five short decision records that explain why things are the way
 they are. Future-us has already thanked past-us more than once.
